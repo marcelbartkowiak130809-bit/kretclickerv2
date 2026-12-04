@@ -1,4 +1,4 @@
-const CACHE_NAME = "kret-clicker-app-v151";
+const CACHE_NAME = "kret-clicker-app-v152";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -6,7 +6,7 @@ const APP_SHELL = [
   "./assets/css/main.css",
   "./assets/css/compact-layout.css",
   "./assets/css/weather-visuals.css",
-  "./assets/css/halloween.css",
+  "./assets/css/winter.css",
   "./assets/css/inventory.css",
   "./assets/css/pet-wardrobe.css",
   "./assets/css/liquid-tabs.css",
@@ -15,10 +15,11 @@ const APP_SHELL = [
   "./assets/js/pet-wardrobe.js",
   "./assets/icons/pet-outfits.svg",
   "./assets/js/inventory-layout.js",
-  "./assets/js/halloween.js",
+  "./assets/js/winter.js",
   "./assets/icons/pumpkin-mole.svg",
-  "./assets/icons/autumn-corner.svg",
-  "./assets/icons/autumn-hud.svg",
+  "./assets/icons/winter-mole.svg",
+  "./assets/icons/winter-corner.svg",
+  "./assets/icons/winter-hud.svg",
   "./assets/js/core.js",
   "./assets/js/patches.js",
   "./assets/js/firebase-auth.js",

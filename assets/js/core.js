@@ -296,6 +296,7 @@ let game = {
   bossClaimedRewards: raw?.bossClaimedRewards ?? {},
   crystalEvent: raw?.crystalEvent && typeof raw.crystalEvent === "object" ? raw.crystalEvent : {},
   halloweenEvent: raw?.halloweenEvent && typeof raw.halloweenEvent === "object" ? raw.halloweenEvent : {},
+  winterEvent: raw?.winterEvent && typeof raw.winterEvent === "object" ? raw.winterEvent : {},
   weeklyLeaderboardRewards: Array.isArray(raw?.weeklyLeaderboardRewards) ? raw.weeklyLeaderboardRewards : [],
   adminInbox: raw?.adminInbox && typeof raw.adminInbox === "object" ? raw.adminInbox : {},
   endlessUpgrades: raw?.endlessUpgrades && typeof raw.endlessUpgrades === "object" ? raw.endlessUpgrades : {},

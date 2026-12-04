@@ -184,11 +184,15 @@ function getWeatherSlotStart(now=Date.now()){
   return Math.floor(now / WEATHER_SLOT_MS) * WEATHER_SLOT_MS;
 }
 
+function weatherAvailable(def, time){
+  return !!def && (!def.availableFrom || time >= def.availableFrom) && (!def.availableUntil || time < def.availableUntil);
+}
+
 function rollWeatherForSlot(slotStart){
   const globalWeather = window.__kretGlobalWeather || {};
   const planned = globalWeather?.planned?.[String(slotStart)] || game.weather?.planned?.[String(slotStart)];
-  if(planned && getWeatherDef(planned.id)){
-    const def = getWeatherDef(planned.id);
+  const def = planned && WEATHER_CATALOG.find(item=>item.id === planned.id);
+  if(weatherAvailable(def, slotStart)){
     return {
       id:def.id,
       mega:!!planned.mega,
@@ -199,7 +203,7 @@ function rollWeatherForSlot(slotStart){
     };
   }
   if(weatherHash(`active:${slotStart}`) > 0.8) return null;
-  const available = WEATHER_CATALOG.filter(item=>(!item.availableFrom || slotStart >= item.availableFrom) && (!item.availableUntil || slotStart < item.availableUntil));
+  const available = WEATHER_CATALOG.filter(item=>weatherAvailable(item, slotStart));
   const total = available.reduce((sum, item)=>sum + item.chance, 0);
   let roll = weatherHash(`type:${slotStart}`) * total;
   let picked = WEATHER_CATALOG[0];
@@ -225,11 +229,12 @@ function getWeatherDef(id){
 function getCurrentWeather(){
   ensureWeatherState();
   const globalWeather = window.__kretGlobalWeather || {};
-  const manual = globalWeather?.manual || game.weather?.manual;
   const now = Date.now();
-  if(manual && manual.endsAt > now) return manual;
+  for(const manual of [globalWeather.manual, game.weather?.manual]){
+    if(manual?.endsAt > now && weatherAvailable(WEATHER_CATALOG.find(item=>item.id === manual.id), now)) return manual;
+  }
   const rolled = rollWeatherForSlot(getWeatherSlotStart(now));
-  return rolled && rolled.endsAt > now ? rolled : null;
+  return rolled && rolled.endsAt > now && weatherAvailable(getWeatherDef(rolled.id), now) ? rolled : null;
 }
 
 function getWeatherPower(weather=getCurrentWeather()){
@@ -3544,13 +3549,15 @@ function setupAdminWeatherControls(){
   const megaInput = document.getElementById("adminWeatherMega");
   const status = document.getElementById("adminWeatherStatus");
   if(!select) return;
-  if(select.options.length !== WEATHER_CATALOG.length){
-    select.innerHTML = WEATHER_CATALOG.map(w=>`<option value="${w.id}">${w.name}</option>`).join("");
+  const available = WEATHER_CATALOG.filter(item=>weatherAvailable(item, Date.now()));
+  if(select.options.length !== available.length){
+    select.innerHTML = available.map(w=>`<option value="${w.id}">${w.name}</option>`).join("");
   }
   if(select.dataset.ready) return;
   select.dataset.ready = "1";
   start?.addEventListener("click", async ()=>{
     const def = getWeatherDef(select.value);
+    if(!weatherAvailable(def, Date.now())) return;
     const mega = !!megaInput?.checked;
     game.weather.manual = {
       id:def.id,
@@ -3596,6 +3603,7 @@ function setupAdminWeatherControls(){
   planNext?.addEventListener("click", async ()=>{
     const nextSlot = getWeatherSlotStart(Date.now()) + WEATHER_SLOT_MS;
     const def = getWeatherDef(select.value);
+    if(!weatherAvailable(def, nextSlot)) return;
     const mega = !!megaInput?.checked;
     game.weather.planned[String(nextSlot)] = {id:def.id, mega, plannedAt:Date.now()};
     if(status) status.textContent = `Planowanie globalnej pogody: ${mega ? "MEGA " : ""}${def.name}...`;
@@ -4920,7 +4928,7 @@ function handleNormalClick(){
     return;
   }
   lastManualClickAt = now;
-  window.kretHalloween?.onMainClick();
+  window.kretWinter?.onMainClick();
   let val = getNormalClickPower();
 
   const isCrit = Math.random()<game.critChance;
@@ -5515,6 +5523,7 @@ function getPetStyleClass(pet){
   if(id.includes("crystal_overlord")) classes.push("petStyleCrystalOverlord", "petAuraCrystalStrong");
   if(id.includes("weather_avatar")) classes.push("petStyleAvatar", "petAuraAvatar");
   if(id.includes("halloween_") || id.includes("bloodmoon_")) classes.push("petStyleHalloween");
+  if(/^(winter|aurora)_/.test(id)) classes.push("petStyleWinter");
   if(id.includes("tornado")) classes.push("petStyleTornado", "petAuraWind");
   if(id.includes("water_")) classes.push("petStyleWater", "petAuraWater");
   if(pet?.secret) classes.push("petStyleSecret", "petAuraSecret");
@@ -7943,7 +7952,7 @@ function canSpendCrystalCurrency(){
 let renderedCrystalEventPhase = "";
 
 function syncCrystalEventPhaseUi(){
-  if(window.kretHalloween) return window.kretHalloween.sync();
+  if(window.kretWinter) return window.kretWinter.sync();
   const phase = getCrystalEventPhase();
   if(crystalEventCountdownText){
     const label = crystalEventCountdownText.previousElementSibling;

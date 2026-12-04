@@ -1,6 +1,6 @@
 (() => {
   // Only navigation/category strips opt in. Purchase and gameplay buttons never do.
-  const selectors = ["#petPanel > .panelTabs", ".marketTabs", ".indexTabs", ".indexVariantPicker", ".halloweenTabs", ".leaderboardCategoryGrid", ".bossLeaderboardTabs", ".bossMetricTabs"];
+  const selectors = ["#petPanel > .panelTabs", ".marketTabs", ".indexTabs", ".indexVariantPicker", ".winterTabs", ".leaderboardCategoryGrid", ".bossLeaderboardTabs", ".bossMetricTabs"];
   const selector = selectors.join(",");
   const groups = new Map(), geometry = new Map(), pending = new Set();
   let frame = 0, gesture = null, suppressClickUntil = 0;
@@ -69,7 +69,7 @@
         const bar = record.target.closest(selector);
         if(bar) refresh(bar);
       }
-      else if(record.target.matches(".slidePanel,.marketplaceView,.halloweenEventView")) refresh();
+      else if(record.target.matches(".slidePanel,.marketplaceView,.winterEventView")) refresh();
     }
     if(removedStrip) refresh();
   }).observe(document.body, {subtree:true,childList:true,attributes:true,attributeFilter:["class","aria-pressed","aria-selected"]});
