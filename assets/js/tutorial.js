@@ -70,8 +70,13 @@ function getActiveTutorialSteps(){
     : step);
 }
 
+function hasTutorialProgress(save){
+  return Number(save?.rebirths) > 0 || Number(save?.ultraCores) > 0 || Number(save?.ultraCoreBest) > 0;
+}
+
 function shouldAskTutorial(){
-  return typeof game !== "undefined" && !game.tutorialCompleted && !game.tutorialAsked;
+  return typeof game !== "undefined" && !hasTutorialProgress(game) && !game.tutorialCompleted && !game.tutorialAsked
+    && !document.getElementById("authOverlay")?.classList.contains("open");
 }
 
 function maybeAskTutorial(){
@@ -80,6 +85,7 @@ function maybeAskTutorial(){
   document.getElementById("tutorialAskOverlay")?.classList.add("open");
   applyPlText();
   window.update?.(true, true);
+  window.writeLocalSaveNow?.();
   window.requestCloudSave?.({force:true, reason:"tutorialAsk"});
 }
 
@@ -87,16 +93,21 @@ function closeTutorialAsk(){
   document.getElementById("tutorialAskOverlay")?.classList.remove("open");
 }
 
-function completeTutorial(){
+function dismissTutorial(){
   closeTutorialAsk();
   document.getElementById("tutorialOverlay")?.classList.remove("open");
   document.querySelector(".tutorialTarget")?.classList.remove("tutorialTarget");
+}
+
+function completeTutorial(){
+  dismissTutorial();
   if(typeof game !== "undefined"){
     game.tutorialCompleted = true;
     game.tutorialAsked = true;
     game.uiDirty = true;
   }
   window.update?.(true, true);
+  window.writeLocalSaveNow?.();
   window.requestCloudSave?.({force:true, reason:"tutorialCompleted"});
 }
 

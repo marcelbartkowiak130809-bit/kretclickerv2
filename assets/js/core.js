@@ -258,6 +258,8 @@ let game = {
   frenzyActive:false,
   frenzyTimer:0,
   rebirths: raw?.rebirths ?? 0,
+  tutorialAsked: !!raw?.tutorialAsked,
+  tutorialCompleted: !!raw?.tutorialCompleted,
   rebirthMult: raw?.rebirthMult ?? 1,
   holdCooldownRemaining: raw?.holdCooldownRemaining ?? 0,
   holdDurationRemaining: raw?.holdDurationRemaining ?? 0,

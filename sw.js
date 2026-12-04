@@ -1,4 +1,4 @@
-const CACHE_NAME = "kret-clicker-app-v152";
+const CACHE_NAME = "kret-clicker-app-v153";
 const APP_SHELL = [
   "./",
   "./index.html",

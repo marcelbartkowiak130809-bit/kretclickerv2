@@ -486,7 +486,7 @@ function normalizeSave(save){
   normalized.inventoryEggSeq = Number.isFinite(+normalized.inventoryEggSeq) ? +normalized.inventoryEggSeq : 1;
   normalized.fruitSeq = Number.isFinite(+normalized.fruitSeq) ? +normalized.fruitSeq : 1;
   normalized.marketSlots = Math.max(1, Math.min(5, Math.floor(Number(normalized.marketSlots) || 1)));
-  normalized.tutorialAsked = !!normalized.tutorialAsked;
+  normalized.tutorialAsked = !!normalized.tutorialAsked || hasTutorialProgress(normalized);
   normalized.tutorialCompleted = !!normalized.tutorialCompleted;
   normalized.featureUnlocks = normalized.featureUnlocks && typeof normalized.featureUnlocks === "object" ? normalized.featureUnlocks : {};
   normalized.activePetIds = Array.isArray(normalized.activePetIds) ? normalized.activePetIds : [];
@@ -660,6 +660,7 @@ function applySave(save, options={}){
     resetGameStateBeforeLoadSave();
     const normalized = normalizeSave(save);
     Object.assign(game, normalized);
+    if(game.tutorialCompleted || hasTutorialProgress(game)) dismissTutorial();
     if(typeof resetLeaderboardProgressTracker === "function"){
       resetLeaderboardProgressTracker();
     }
