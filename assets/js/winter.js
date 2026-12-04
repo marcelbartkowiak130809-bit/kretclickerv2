@@ -231,7 +231,7 @@
     showItemDropTile("egg",{icon:auroraEgg.icon,name:auroraEgg.name,color:"#8af5ce"});window.kretAudio?.rare?.();
   }
   const decor=document.createElement("div");decor.id="winterDecor";decor.setAttribute("aria-hidden","true");
-  decor.innerHTML='<img class="winterCorner winterCornerA" src="assets/icons/winter-corner.svg" alt=""><img class="winterCorner winterCornerB" src="assets/icons/winter-corner.svg" alt="">';
+  decor.innerHTML='<img class="winterCorner winterCornerA" src="assets/icons/winter-corner.svg?v=2" alt=""><img class="winterCorner winterCornerB" src="assets/icons/winter-corner.svg?v=2" alt="">';
   document.body.appendChild(decor);
   window.kretWinter={sync,phase,onMainClick,mine,endsAt:END,shopEndsAt:SHOP_END};
   sync();

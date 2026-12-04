@@ -1,12 +1,12 @@
 /* Seasonal decoration is below the game and never handles input. */
 body.winterTheme { --app-stroke:#91e7ee38; --app-stroke-soft:#91e7ee1a; }
 .winterTheme h1, .winterTheme h2, .winterTheme .slideHeader b { color:#c6f7f5; }
-.winterTheme #topHud { border-color:#a9ebed66; isolation:isolate; }
+.winterTheme #topHud { border-color:#b9cbb478; isolation:isolate; }
 .winterTheme #topHud::before {
   content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none;
-  background:url('../icons/winter-hud.svg') center top / auto 100% repeat-x;
-  -webkit-mask-image:linear-gradient(180deg,#000 15%,#0007 65%,transparent);
-  mask-image:linear-gradient(180deg,#000 15%,#0007 65%,transparent);
+  background:url('../icons/winter-hud.svg?v=2') center / cover no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,#0003 16%,#0007 27%,#000 38%,#000 71%,#0004 83%,#0002 96%);
+  mask-image:linear-gradient(90deg,#0003 16%,#0007 27%,#000 38%,#000 71%,#0004 83%,#0002 96%);
 }
 .winterTheme #topTitle, .winterTheme #topCurrencies { text-shadow:0 1px 5px #071218; }
 #limitedEventDockBtn[data-season="winter"]::after { content:"ZIMA"; }
@@ -21,9 +21,9 @@ body.winterTheme { --app-stroke:#91e7ee38; --app-stroke-soft:#91e7ee1a; }
     radial-gradient(circle at 26% 74%,#c9f5ff55 0 1.5px,transparent 3px),
     linear-gradient(180deg,#24415340,transparent 65%,#295b5733);
 }
-.winterCorner { position:absolute; width:clamp(115px,20vw,270px); bottom:0; opacity:.83; }
-.winterCornerA { left:-34px; }
-.winterCornerB { right:-36px; width:clamp(96px,16vw,225px); transform:scaleX(-1); opacity:.65; }
+.winterCorner { position:absolute; width:clamp(116px,17vw,238px); bottom:0; opacity:.9; }
+.winterCornerA { left:-33px; bottom:1%; transform:rotate(-9deg); }
+.winterCornerB { right:-43px; bottom:8%; width:clamp(102px,15vw,205px); transform:scaleX(-1) rotate(14deg); opacity:.78; }
 
 .winterEventView { background:linear-gradient(155deg,#16353d,#101b28 65%,#172b2a); backdrop-filter:none; }
 .winterEventView .crystalTransitionVeil, .winterEventView .crystalParticles { display:none; }
@@ -111,6 +111,12 @@ body.weather-aurora #weatherFx .weatherParticle {
 }
 @keyframes winterSnowDrift { to { transform:translate3d(var(--wd),calc(100dvh + 20px),0); } }
 @media (max-width:700px) {
+  .winterTheme #topHud::before {
+    background-size:auto 110%;
+    background-position:52% center;
+    -webkit-mask-image:linear-gradient(180deg,#0006,#0005 46%,#0003 68%,#000b);
+    mask-image:linear-gradient(180deg,#0006,#0005 46%,#0003 68%,#000b);
+  }
   .winterCornerA { left:-28px; bottom:12%; }
   .winterCornerB { right:-22px; bottom:18%; }
   .winterEventView .crystalMole { width:min(210px,100%); height:200px; margin:8px auto; }
